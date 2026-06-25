@@ -1,0 +1,178 @@
+/* ==========================================================================
+   LUMEN STYLE FEED PAGE (Deep Dark Theme)
+========================================================================== */
+
+.feedPage {
+  min-height: 100vh;
+  padding: 140px 4vw 100px; /* Navbar 높이 고려 */
+  background-color: #050505; /* Deep Black */
+  color: #ffffff;
+  font-family: var(--font-stack);
+}
+
+/* --- Header Typography --- */
+.feedHeader {
+  text-align: center;
+  margin-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.feedMainTitle {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.italic-serif {
+  font-family: "MuseumClassic", serif;
+  font-style: italic;
+  font-weight: 400;
+  margin-right: 0.2em;
+}
+
+.feedDesc {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* --- Controls (Toggle & Filter) --- */
+.feedControls {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Pill Toggle Button */
+.togglePill {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  padding: 4px;
+  position: relative;
+}
+
+.pillBtn {
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+}
+
+.pillBtn.active {
+  background: #C8A97E; /* Lumen Gold Color */
+  color: #000;
+  font-weight: 600;
+}
+
+/* Filter Nav */
+.filterNav {
+  display: flex;
+  gap: 24px;
+}
+
+.filterBtn {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.filterBtn:hover, .filterBtn.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   FEED CONTAINER & SPOTLIGHT EFFECT
+========================================================================== */
+
+.feedContainer {
+  display: grid;
+  gap: 40px;
+  transition: all 0.5s ease;
+}
+
+/* ✅ GRID에서만 spotlight */
+.feedContainer.mode-grid:hover > article {
+  opacity: 0.3;
+  filter: grayscale(80%) blur(1px);
+  transform: scale(0.98);
+}
+
+.feedContainer.mode-grid > article:hover {
+  opacity: 1;
+  filter: grayscale(0%) blur(0px);
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+/* ✅ LIST에서는 효과 끄기 */
+.feedContainer.mode-list:hover > article,
+.feedContainer.mode-list > article:hover {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+
+/* --- View Modes Layout --- */
+
+/* GRID MODE: 반응형 그리드 */
+.mode-grid {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* LIST MODE: 중앙 정렬 1열 리스트 */
+.mode-list {
+  grid-template-columns: 1fr;
+  max-width: 900px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+/* --- Loading --- */
+.loadingTrigger { height: 20px; }
+
+.loadingText {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 60px;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .feedPage { padding-top: 100px; padding-left: 20px; padding-right: 20px; }
+  .feedMainTitle { font-size: 2.5rem; }
+  
+  /* 모바일에선 스포트라이트 효과 끄기 (터치 환경 고려) */
+  .feedContainer:hover > article {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+

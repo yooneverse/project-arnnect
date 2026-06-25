@@ -1,0 +1,10 @@
+/* FE/src/index.css */
+
+/* ✅ index.css는 "전역 import 허브" 역할만 하게 두는 게 안전 */
+@import "./styles/global.css";
+
+/* 혹시 다른 파일에서 #root를 건드릴 수 있어서 최소한만 고정 */
+#root {
+  width: 100%;
+  height: 100%;
+}

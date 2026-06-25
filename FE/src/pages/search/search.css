@@ -1,0 +1,325 @@
+/* FE/src/pages/search/search.css */
+
+/* ==========================================================================
+   SEARCH PAGE (Cinematic Dark Mode)
+========================================================================== */
+
+/* Page Reset */
+.search-page {
+  min-height: 100vh;
+  background-color: #050505; /* Deep Black */
+  color: #fff;
+  font-family: var(--font-stack);
+}
+
+.search-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- 1. Header (Sticky & Glass) --- */
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 60px 0 20px;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: padding 0.3s ease;
+}
+
+.search-header.focused {
+  padding-bottom: 30px;
+  background: rgba(5, 5, 5, 0.95);
+}
+
+/* Input Wrapper */
+.search-input-wrapper {
+  position: relative;
+  margin-bottom: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 50px 10px 0;
+  
+  /* Cinematic Font */
+  font-family: "MuseumClassic", serif;
+  font-size: 3rem;
+  color: #fff;
+  font-weight: 400;
+  
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-bottom-color: #C8A97E; /* Gold Focus */
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.1);
+  font-style: italic;
+}
+
+.search-icon-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.search-icon-btn:hover { color: #C8A97E; }
+
+
+/* Toolbar (Filters + Sort) */
+.search-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.search-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover:not(:disabled) {
+  border-color: #fff;
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: #C8A97E;
+  border-color: #C8A97E;
+  color: #000;
+  font-weight: 600;
+}
+
+.filter-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.sort-select {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  text-align: right;
+  font-family: var(--font-stack);
+}
+.sort-select option {
+  background: #111;
+  color: #fff;
+}
+
+
+/* --- 2. Body & Grid --- */
+.search-body {
+  padding-top: 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  /* ✅ Fix: Footer overlapping */
+  padding-bottom: 160px; 
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.search-gallery-grid {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.search-gallery-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Card Style */
+.search-card {
+  display: block;
+  text-decoration: none;
+  group: hover;
+}
+
+.search-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.search-card-media img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s;
+  filter: grayscale(100%); /* B&W Default */
+}
+
+.search-card:hover .search-card-media img {
+  transform: scale(1.05);
+  filter: grayscale(0%); /* Color on Hover */
+}
+
+.search-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.search-card:hover .search-card-overlay { opacity: 1; }
+
+.view-btn {
+  border: 1px solid #fff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(4px);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  color: #fff;
+  margin: 0 0 4px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.search-card:hover .card-title { color: #C8A97E; }
+
+.card-artist {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  font-family: "MuseumClassic", serif;
+  font-style: italic;
+}
+
+.search-empty {
+  padding: 100px 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.2rem;
+  font-family: "MuseumClassic", serif;
+  font-style: italic;
+}
+
+/* --- Pagination Styles --- */
+.search-pagination {
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  font-family: "MuseumClassic", serif;
+}
+
+.page-control-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.page-control-btn:hover:not(:disabled) {
+  color: #C8A97E;
+  transform: translateX(0);
+}
+
+.page-control-btn:disabled {
+  color: rgba(255, 255, 255, 0.1);
+  cursor: not-allowed;
+}
+
+.page-numbers {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-number-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-stack);
+  font-size: 0.9rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.page-number-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.page-number-btn.active {
+  background-color: #C8A97E;
+  color: #000;
+  font-weight: 700;
+  border-color: #C8A97E;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .search-gallery-grid {
+    flex-direction: column;
+  }
+  .search-input { font-size: 2rem; }
+  .search-toolbar { flex-direction: column; align-items: stretch; }
+  .search-tabs { justify-content: center; }
+  .search-sort { text-align: center; }
+}

@@ -1,0 +1,30 @@
+/* FE/src/styles/home.css */
+.museum-ui-root { display: contents; }
+/* ... 기존 모바일 스타일 생략 ... */
+
+/* PC 임시 화면 스타일 */
+.home-temp-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #050505;
+  color: white;
+}
+
+.temp-content {
+  text-align: center;
+}
+
+.temp-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.temp-content p {
+  font-size: 1rem;
+  opacity: 0.5;
+}

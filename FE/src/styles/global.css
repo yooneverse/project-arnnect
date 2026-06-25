@@ -1,0 +1,141 @@
+/* FE/src/styles/global.css */
+
+/* ==========================================================================
+   1. Font Import (Pretendard - fallback)
+========================================================================== */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* ==========================================================================
+   1-1. MuseumClassic @font-face (L=300, M=400, B=700)
+========================================================================== */
+@font-face {
+  font-family: "MuseumClassic";
+  src: url("/fonts/MuseumClassic-L.fixed.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MuseumClassic";
+  src: url("/fonts/MuseumClassic-M.fixed.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MuseumClassic";
+  src: url("/fonts/MuseumClassic-B.fixed.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   2. Theme Variables
+========================================================================== */
+:root {
+  --bg: #050505;
+  --fg: #ffffff;
+  --fg-dim: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.15);
+
+  --font-stack: "MuseumClassic", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   3. Base Reset
+========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ 모바일 스크롤/레이아웃 안정화 핵심 */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-stack);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* ✅ 가로 스크롤 방지 */
+  overflow-x: hidden;
+
+  /* ✅ 기본은 body도 스크롤 가능 */
+  overflow-y: auto;
+
+  /* ✅ iOS 스크롤 관성 */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 링크 및 버튼 기본 스타일 초기화 */
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   4. Layout Utilities
+========================================================================== */
+.app-shell {
+  /* ✅ 모바일 주소창 변화 대응 */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 일반 페이지(Feed, Lounge 등)에서 네비바와 겹치지 않게 */
+.page-content {
+  padding-top: 80px;
+  min-height: 100dvh;
+}
+
+/* ==========================================================================
+   5. Selection Style
+========================================================================== */
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ==========================================================================
+   6. Custom Scrollbar (Desktop only)
+========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

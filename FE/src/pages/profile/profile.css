@@ -1,0 +1,744 @@
+/* ==========================================================================
+   PROFILE PAGE (Dual Theme System)
+========================================================================== */
+
+/* 1. 기본 다크 모드 설정 */
+.profile-page {
+  min-height: 100vh;
+  background-color: #050505;
+  color: #fff;
+  font-family: var(--font-stack);
+  position: relative;
+  /* Navbar 높이만큼 패딩 (필요시 조정) */
+  padding-top: 80px; 
+}
+
+/* 2. 테마 변수 정의 (핵심) */
+.profile-page.theme-artist {
+  --accent: #C8A97E; /* Artist Gold */
+  --accent-dim: rgba(200, 169, 126, 0.1);
+  --bg-glow: radial-gradient(circle at 50% 20%, rgba(200, 169, 126, 0.08), transparent 50%);
+}
+
+.profile-page.theme-user {
+  --accent: #ffffff; /* User White/Silver */
+  --accent-dim: rgba(255, 255, 255, 0.1);
+  --bg-glow: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.05), transparent 50%);
+}
+
+/* 배경 은은한 빛 효과 */
+.profile-bg-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 600px;
+  background: var(--bg-glow);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  /* 양옆 패딩은 유지하되, 하단 패딩은 제거 (버튼 공간 확보는 내부에서) */
+  padding: 0 20px; 
+  
+  /* ✅ [핵심 1] Flex Column 설정: 컨텐츠가 적어도 높이를 채우도록 함 */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px); /* Navbar 높이 뺀 만큼 확보 */
+}
+
+.profile-content {
+  /* ✅ [핵심 2] 남은 공간을 모두 차지하여 FAB를 바닥으로 밀어냄 */
+  flex: 1;
+  padding-bottom: 60px; /* 버튼이 컨텐츠 가리지 않게 여백 */
+}
+
+/* --- Tabs (Minimalist Underline) --- */
+.profile-tabs-wrapper {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center; /* 중앙 정렬 */
+}
+
+.profile-tabs {
+  display: flex;
+  gap: 40px;
+}
+
+.profile-tab {
+  padding: 16px 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  top: 1px; /* border 겹치게 */
+}
+
+.profile-tab:hover {
+  color: #fff;
+}
+
+/* 활성화된 탭은 테마 색상을 따라감 */
+.profile-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* --- FAB (Floating Action Button) --- */
+.profile-fab {
+  /* ✅ [핵심 3] Sticky 포지셔닝 */
+  position: -webkit-sticky;
+  position: sticky;
+  bottom: 40px; /* 화면 바닥에서 40px 위에 고정 */
+  
+  /* ✅ Flex Container 안에서 우측 정렬 */
+  align-self: flex-end; 
+  margin-right: 10px; /* 우측 살짝 여백 */
+  margin-bottom: 40px; /* 푸터와 닿기 전 여백 */
+  
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--accent); /* 테마색 테두리 */
+  
+  /* 배경: 반투명 블랙 (뒤에 컨텐츠 비침 방지) */
+  background: #000; 
+  color: var(--accent);
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 90; 
+}
+
+.profile-fab:hover {
+  background: var(--accent);
+  color: #000;
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 0 20px var(--accent-dim);
+}
+
+
+/* --- Utils --- */
+.profile-loading, .profile-error {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050505;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.spinner {
+  width: 30px; height: 30px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+/* ... (이전의 profile-page, theme 설정 코드는 유지) ... */
+
+/* ==========================================================================
+   PROFILE HEADER (Premium Look)
+========================================================================== */
+.profileHeader {
+  margin-bottom: 60px;
+  animation: fadeUp 0.8s ease;
+}
+
+.profileHeaderRow {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* 1. Avatar */
+.profileAvatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%; /* 원형 */
+  object-fit: cover;
+  border: 2px solid var(--accent-dim); /* 테마색 테두리 */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+  background-color: #111;
+}
+
+/* 2. Main Info Area */
+.profileHeaderMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 10px;
+}
+
+/* Title & Badge Row */
+.profileTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.profileName {
+  font-family: "MuseumClassic", serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin: 0;
+  color: #fff;
+  line-height: 1;
+}
+
+.profileBadges {
+  display: flex;
+  gap: 8px;
+}
+
+.profileBadge {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border: 1px solid var(--accent); /* 테마색 라인 */
+  color: var(--accent);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(0,0,0,0.3);
+}
+
+/* Genre (Artist Only) */
+.profileGenre {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Stats (Followers) */
+.profileFollowRow {
+  display: flex;
+  gap: 24px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.8);
+}
+.profileFollowRow span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bio */
+.profileBio {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.6);
+  max-width: 600px;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+.profileBioPlaceholder {
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+}
+
+/* Actions (Buttons) */
+.profileActionRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  position: relative; /* 메뉴 팝업 기준점 */
+}
+
+.profileBtn {
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #fff;
+  border-radius: 50px; /* 둥근 버튼 */
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.profileBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+
+/* ==========================================================================
+   MANAGE MENU (Dropdown)
+========================================================================== */
+.profileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  z-index: 50;
+}
+
+.profileMenuItem {
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.profileMenuItem:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   MODAL (Edit)
+========================================================================== */
+.profileModalOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+
+  /* ✅ 모바일에서 주소창/툴바 변화 대응 */
+  padding: 16px;
+}
+
+.profileModal{
+  background: #111;
+  border: 1px solid var(--accent);
+  padding: 30px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+
+  /* ✅ 핵심 */
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+
+  /* 레이아웃 분리 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 헤더는 위에 고정 */
+.profileModalHeader{
+  flex: 0 0 auto;
+  margin-bottom: 24px;
+}
+
+/* 폼(내용)이 길어지면 여기만 스크롤 */
+.profileForm{
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0; /* ✅ flex 내부 스크롤 필수 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 버튼 영역은 아래 고정 */
+.profileModalActions{
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+
+.profileTextBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.profileTextBtn:hover { color: #fff; }
+
+/* Form Elements inside Modal */
+.profileForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profileLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+}
+
+.profileInput, .profileTextarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 10px 0;
+  color: #fff;
+  font-family: var(--font-stack);
+  font-size: 1rem;
+}
+.profileInput:focus, .profileTextarea:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+
+/* ==========================================================================
+   FAB (Floating Action Button) - Sticky Fix
+   푸터를 가리지 않도록 위치 전략 변경
+========================================================================== */
+.profileFab {
+  /* fixed 대신 sticky를 사용하여 부모 컨테이너(Profile Page) 안에서만 따라다니게 함.
+     하지만 sticky는 '스크롤 영역' 내부에서 동작하므로, 
+     가장 확실한 방법은 fixed를 유지하되 z-index를 조절하거나 위치를 타협하는 것입니다.
+     
+     여기서는 '우측 하단에 고정되되, 부모 영역 끝에 다다르면 멈추는' sticky 방식을 적용합니다.
+  */
+  position: sticky; 
+  float: right; /* sticky와 함께 사용하여 우측 정렬 */
+  bottom: 40px; /* 화면 하단에서의 거리 */
+  margin-right: 0; /* 우측 여백 */
+  margin-top: -60px; /* 본문과 겹치지 않게 살짝 위로 */
+  
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: #000; /* 완전 불투명 블랙 */
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 90; /* Footer(z-index:10)보다 높고 Modal(100)보다 낮게 */
+}
+
+.profileFab:hover {
+  background: var(--accent);
+  color: #000;
+  transform: scale(1.1) rotate(90deg);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profileHeaderRow {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .profileAvatar {
+    width: 120px;
+    height: 120px;
+  }
+  .profileTitleRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .profileBio {
+    margin: 0 auto;
+  }
+  .profileActionRow {
+    justify-content: center;
+  }
+  .profileMenu {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+/* ===========================
+   EDIT MODAL - FILE UPLOAD
+=========================== */
+.profileFileBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.profileFileBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.profileFileInput {
+  display: none;
+}
+
+.profileImagePreviewRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.profileImagePreview {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: #111;
+}
+
+/* ======================================================================
+   USER EDIT MODAL (Typography + Sections) - scoped by .profileModal--user
+   ====================================================================== */
+
+.profileModal.profileModal--user {
+  width: min(760px, 100%);
+  max-width: 760px;
+  padding: 0; /* 기존 30px 제거 -> 내부에서 섹션별로 패딩 */
+  border: 1px solid rgba(255,255,255,0.12); /* var(--accent) 라인보다 덜 과함 */
+  border-radius: 16px;
+  background: rgba(16,16,16,0.94);
+  overflow: hidden;
+}
+
+/* Header */
+.profileModalHeader.profileModalHeader--user {
+  margin-bottom: 0;
+  padding: 18px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.profileModalTitleWrap { min-width: 0; }
+
+.profileModalTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgba(255,255,255,0.92);
+}
+
+.profileModalSubtitle {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: rgba(255,255,255,0.55);
+}
+
+.profileTextBtn.profileTextBtn--close {
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.86);
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.profileTextBtn.profileTextBtn--cta {
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.88);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+/* Body scroll area */
+.profileForm.profileForm--user {
+  padding: 14px 18px 10px;
+  gap: 12px;
+}
+
+/* Section blocks */
+.profileSection {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+}
+
+.profileSectionHead {
+  margin-bottom: 10px;
+}
+
+.profileSectionTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgba(255,255,255,0.86);
+}
+
+.profileSectionDesc {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.56);
+}
+
+/* Fields */
+.profileField {
+  display: grid;
+  gap: 8px;
+}
+
+.profileFieldLabel {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: rgba(255,255,255,0.70);
+}
+
+/* Input override (기존 underline input 말고 '필드'로 보이게) */
+.profileModal--user .profileInput.profileInput--modal {
+  border: 1px solid rgba(255,255,255,0.14);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.28);
+  padding: 12px 12px;
+  border-radius: 12px;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.profileModal--user .profileInput.profileInput--modal:focus {
+  border-color: rgba(255,255,255,0.28);
+}
+
+/* Help text */
+.profileHelp {
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: rgba(255,255,255,0.52);
+  margin: 0;
+}
+
+.profileHelp.profileHelp--hint {
+  margin-top: 8px;
+  opacity: 0.88;
+}
+
+/* Image row */
+.profileImagePreviewRow.profileImagePreviewRow--modal {
+  margin-top: 8px;
+  align-items: center;
+}
+
+.profileImagePreview.profileImagePreview--modal {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.profileImageMeta {
+  display: grid;
+  gap: 6px;
+}
+
+/* Badges */
+.profileBadgePreview {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profileBadgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.22);
+  color: rgba(255,255,255,0.86);
+}
+
+.profileBadgeIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.profileBadgeLabel {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Actions */
+.profileModalActions.profileModalActions--user {
+  margin-top: 0;
+  padding: 12px 18px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 모달 안의 버튼만 별도 스타일 (기존 .profileBtn과 충돌 차단) */
+.profileModal--user .profileBtn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.86);
+}
+
+.profileModal--user .profileBtn.profileBtn--primary {
+  background: rgba(255,255,255,0.92);
+  color: #0c0c0c;
+  font-weight: 800;
+}
+
+.profileModal--user .profileBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

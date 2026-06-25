@@ -1,0 +1,241 @@
+/* =========================
+   NAVBAR (Top) - 다크 모드 베이스
+========================= */
+:root {
+  --nav-bg: #050505;       /* 딥 다크 배경 */
+  --nav-line: rgba(255, 255, 255, 0.15); /* 아주 얇은 화이트 라인 */
+  --nav-text: #ffffff;     /* 화이트 텍스트 */
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15000; /* 메뉴 트리거가 잘 눌리도록 높임 */
+  background: transparent;
+  padding: 18px 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-family: var(--font-stack);
+  color: white;
+}
+
+.navInner {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navBrand {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px 0;
+  font-family: "MuseumClassic", var(--font-stack);
+}
+
+/* =========================
+   Hamburger (Trigger)
+========================= */
+.menu-trigger {
+  position: relative;
+  z-index: 16000;
+  width: 44px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-trigger span {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background-color: white;
+  transition: all .4s;
+}
+
+.menu-trigger span:nth-of-type(1) { top: 11px; }
+.menu-trigger span:nth-of-type(2) { top: 17px; }
+.menu-trigger span:nth-of-type(3) { top: 23px; }
+
+.menu-trigger.active {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================
+   REFERENCE MENU (Full Grid)
+   ✅ 수정됨: z-index를 20000으로 높여서 HomeMobile 헤더(9000) 위로 올라오게 함
+========================= */
+.refMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 20000; 
+  background: var(--nav-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  
+  display: flex;
+  flex-direction: column;
+}
+
+.refMenu.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 스크롤 컨테이너 */
+.refMenuScrollContainer {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 그리드 컨테이너 */
+.refMenuGrid {
+  display: grid;
+  width: 100%;
+  min-height: 100%;
+  grid-template-columns: repeat(4, 1fr); 
+  grid-template-rows: repeat(2, 50vh);
+}
+
+/* 개별 셀 스타일 */
+.refCell {
+  position: relative;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  border-right: 1px solid var(--nav-line);
+  border-bottom: 1px solid var(--nav-line);
+  
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+
+.refCell:nth-child(4n) {
+  border-right: none;
+}
+
+.refCell:hover {
+  background-color: #0e0e0e;
+}
+
+.refLabel {
+  color: var(--nav-text);
+  font-size: 1.3rem;
+  font-family: var(--font-stack);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, font-weight 0.3s ease;
+  z-index: 10; 
+  position: relative;
+}
+
+.refCell:hover .refLabel {
+  transform: translateY(-12px);
+  font-weight: 700;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+.refCellClose {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.refCellClose::before,
+.refCellClose::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 1px;
+  background-color: white;
+  transition: transform 0.3s ease;
+}
+
+.refCellClose::before { transform: rotate(45deg); }
+.refCellClose::after { transform: rotate(-45deg); }
+
+.refCell:hover .refCellClose::before { transform: rotate(135deg); }
+.refCell:hover .refCellClose::after { transform: rotate(45deg); }
+
+
+/* =========================
+   반응형 (모바일)
+========================= */
+@media (max-width: 900px) {
+  .nav { padding: 14px 20px; }
+  
+  .refMenuGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, minmax(25vh, auto));
+  }
+  
+  .refCell:nth-child(2n) { border-right: none; }
+  .refCell:nth-child(4n) { border-right: 1px solid var(--nav-line); }
+  
+  .refLabel { font-size: 1.1rem; }
+}
+
+/* 3D Wrapper */
+.ref3DWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================
+   메뉴 열릴 때 오버레이 숨기기
+========================= */
+body.nav-menu-open [data-museum-ui],
+body.nav-menu-open .intro-ui,
+body.nav-menu-open .museum-overlay,
+body.nav-menu-open .hall-overlay,
+body.nav-menu-open .exhibit-overlay,
+body.nav-menu-open [class*="overlay"],
+body.nav-menu-open [class*="Overlay"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}

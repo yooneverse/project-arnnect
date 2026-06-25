@@ -1,0 +1,12 @@
+service: "service:RecoService"
+labels:
+  owner: "carbotzergling"
+  project: "sasrec-twotower-reco"
+include:
+  - "service.py"
+  - "app/**"
+  - "requirements.txt"
+  - "README.md"
+  - "scripts/**"
+python:
+  requirements_txt: "requirements.txt"

@@ -1,0 +1,614 @@
+/* ==========================================================================
+   LOUNGE PAGE (Sophisticated Dark Mode)
+   - Layout, Tabs, Taste, Quiz, Common Components
+========================================================================== */
+:root {
+  --taste-accent: #C8A97E; /* Gold Accent */
+}
+/* --- 1. Global Layout --- */
+.loungePage {
+  min-height: 100vh;
+  background-color: #050505; /* Deep Black */
+  color: #fff;
+  font-family: var(--font-stack);
+  padding-bottom: 100px; /* 하단 여백 확보 */
+  --theme-color: #fff;
+}
+
+.loungePage.artist-mode {
+  --theme-color: #C8A97E;
+}
+
+.loungeWrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+/* --- 2. Lounge Header (Glassmorphism) --- */
+.loungeTop {
+  padding: 60px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: static;
+  margin-bottom: 40px;
+  transition: padding 0.3s;
+}
+
+.loungeTitle {
+  font-family: "MuseumClassic", serif;
+  font-size: 3rem;
+  margin: 0;
+  color: #fff;
+  line-height: 1;
+}
+
+.loungeDesc {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+
+.loungeRoleChip {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- 3. Tabs (Underline Style) --- */
+/* --- 3. Tabs (Underline Style) --- */
+.loungeTabs {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* 더 선명 */
+  overflow-x: auto;
+}
+
+.loungeTabBtn {
+  background: transparent;
+  border: none;
+  padding: 16px 4px;
+  cursor: pointer;
+  text-align: left;
+  opacity: 1;
+  border-bottom: 2px solid transparent;
+  min-width: 100px;
+
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+/* ✅ 기본 텍스트 선명도 올리기 (투명도 줄임) */
+.loungeTabTitle {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #eaeaea; /* 기존 #fff도 OK인데, inactive는 살짝 낮춤 */
+  transition: color 0.2s ease, transform 0.2s ease, font-size 0.2s ease;
+}
+
+.loungeTabDesc {
+  font-size: 0.82rem;
+  color: #bdbdbd; /* rgba(…,0.6) 대신 고정톤 */
+  font-weight: 300;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* ✅ Hover: 글씨 커지고 + 완전 흰색으로 */
+.loungeTabBtn:hover {
+  transform: translateY(-1px);
+}
+
+.loungeTabBtn:hover .loungeTabTitle {
+  color: #fff;
+  font-size: 1.18rem; /* “커지는 느낌” */
+}
+
+.loungeTabBtn:hover .loungeTabDesc {
+  color: #e0e0e0;
+}
+
+/* ✅ Active 유지: NavLink는 aria-current="page"를 붙여줌 */
+.loungeTabBtn[aria-current="page"],
+.loungeTabBtn.active {
+  border-bottom-color: var(--theme-color);
+}
+
+.loungeTabBtn[aria-current="page"] .loungeTabTitle,
+.loungeTabBtn.active .loungeTabTitle {
+  color: var(--theme-color); /* ✨ 변수로 교체 */
+  font-size: 1.18rem;
+}
+
+.loungeTabBtn[aria-current="page"] .loungeTabDesc,
+.loungeTabBtn.active .loungeTabDesc {
+  color: var(--theme-color);
+}
+
+/* 키보드 포커스도 보기 좋게 */
+.loungeTabBtn:focus-visible {
+  outline: none;
+  border-bottom-color: #fff;
+}
+
+
+/* --- 4. Sub Page Headers (CollectBook, Taste, Quiz) --- */
+.loungeSubTop {
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.loungeSubTitle {
+  font-family: "MuseumClassic", serif;
+  font-size: 2rem;
+  margin: 0;
+  color: #C8A97E; /* Sub pages use Gold Accent */
+}
+
+.loungeBackLink {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.loungeBackLink:hover { color: #fff; }
+
+.loungeSubDesc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* --- 5. Taste & Quiz Cards (Analysis UI) --- */
+.tasteSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tasteCard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.tasteCardTitle {
+  font-family: "MuseumClassic", serif;
+  font-size: 1.5rem;
+  margin: 0 0 24px;
+  color: #fff;
+}
+
+/* Chart Layout */
+.tasteChartGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Bar List in Taste */
+.tasteTopList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tasteRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.tasteRowLabel {
+  width: 80px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tasteBarTrack {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tasteBarFill {
+  height: 100%;
+  background: #C8A97E; /* Gold Bar */
+  border-radius: 3px;
+}
+
+.tasteRowValue {
+  width: 30px;
+  text-align: right;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Detail Grid (3 columns) */
+.tasteDetailGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.detailItemList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+}
+
+.detailLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailName {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.detailHint {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.detailScore {
+  font-weight: 700;
+  color: #C8A97E;
+}
+
+/* --- 6. Common Components (Buttons, Panels) --- */
+.loungeSubActions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.loungeSubBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+
+.loungeSubBtn:hover:not(:disabled) {
+  border-color: #C8A97E;
+  color: #C8A97E;
+  background: rgba(200, 169, 126, 0.1);
+}
+
+.loungeSubBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.loungeSubPanel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 60px;
+  text-align: center;
+}
+
+.loungeSubPanelTitle {
+  font-family: "MuseumClassic", serif;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.loungeSubHint {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.loungeEmpty {
+  text-align: center;
+  padding: 60px 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+.loungeNotice {
+  background: rgba(200, 50, 50, 0.1);
+  color: #ff6b6b;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Quiz Choices Grid */
+.quizChoices {
+  display: grid;
+  gap: 12px;
+}
+.quizChoices button {
+  width: 100%;
+  text-align: center;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  transition: all 0.2s;
+}
+.quizChoices button:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loungeTop { padding: 40px 0 20px; flex-direction: column; gap: 16px; }
+  .loungeRoleChip { align-self: flex-start; }
+  .loungeTabs { gap: 20px; }
+  .tasteChartGrid { grid-template-columns: 1fr; }
+  .tasteDetailGrid { grid-template-columns: 1fr; }
+}
+
+/* --- Artist Form Inputs --- */
+.loungeInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loungeLabel {
+  font-size: 0.85rem;
+  color: #C8A97E; /* Artist Gold */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.loungeInput {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 0;
+  color: #fff;
+  font-family: var(--font-stack);
+  font-size: 1.1rem;
+  transition: border-color 0.3s;
+  border-radius: 0;
+}
+
+.loungeInput:focus {
+  outline: none;
+  border-bottom-color: #C8A97E;
+}
+
+.loungeInput::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Segmented Control (Toggle Tabs) --- */
+.loungeSegmentNav {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px;
+  border-radius: 50px;
+  margin-bottom: 40px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.loungeSegmentBtn {
+  padding: 10px 24px;
+  border-radius: 40px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.loungeSegmentBtn:hover {
+  color: #fff;
+}
+
+.loungeSegmentBtn.active {
+  background: #C8A97E; /* Artist Gold */
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(200, 169, 126, 0.3);
+}
+
+/* --- Text Button (Simple Link-like) --- */
+.loungeTextBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.loungeTextBtn:hover { color: #fff; }
+
+/* Fade Animation */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* FE/src/pages/lounge/artist/qr/qr.css */
+
+.qr-page {
+  padding: 40px 36px 90px;
+  max-width: 1120px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.qr-head {
+  margin-bottom: 22px;
+}
+
+.qr-title {
+  font-size: 44px;
+  margin: 0 0 8px;
+}
+
+.qr-sub {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.qr-state,
+.qr-error {
+  margin-top: 18px;
+  opacity: 0.8;
+}
+
+.qr-empty {
+  margin-top: 22px;
+}
+
+.qr-empty-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.qr-empty-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.qr-empty-text {
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.qr-primary {
+  border: 1px solid rgba(200, 169, 126, 0.6);
+  background: rgba(200, 169, 126, 0.12);
+  color: #c8a97e;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.qr-preview {
+  margin-top: 18px;
+}
+
+.qr-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.qr-preview-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.qr-link {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.qr-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.qr-card {
+  text-align: left;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.qr-card-ticket {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.qr-card-fallback {
+  padding: 24px 12px;
+  text-align: center;
+  opacity: 0.6;
+  font-size: 13px;
+}
+
+/* ✅ FAB: 너무 구석 말고 안쪽으로 */
+.qr-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.qr-fab-icon {
+  font-size: 22px;
+}

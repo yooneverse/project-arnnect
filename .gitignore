@@ -1,0 +1,22 @@
+# === OS / editor ===
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.agents/
+
+# === local env ===
+.env
+.env.*
+!.env.example
+
+# === dependencies ===
+node_modules/
+
+# === local build/cache ===
+_export/
+BE/build/
+BE/.gradle/
+**/__pycache__/
+*.pyc
